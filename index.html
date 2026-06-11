@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daniel De Sousa — Full Stack Developer & AI Engineer</title>
+  <meta name="description" content="Portfolio CV of Daniel De Sousa — Full Stack Developer & AI Engineer. Skilled in AI, ML, Flask, and AWS." />
+  <meta property="og:title" content="Daniel De Sousa — Full Stack Developer & AI Engineer" />
+  <meta property="og:description" content="AI Engineer & Full Stack Developer skilled in ML, Flask, and AWS." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    :root {
+      --bg: #0f1724;
+      --card: #0b1220;
+      --accent: #7c3aed;
+      --accent-light: #a78bfa;
+      --muted: #9aa4b2;
+      --text: #e6eef6;
+      --maxw: 1000px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: linear-gradient(180deg, #071021 0%, #071a2a 100%);
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 36px 18px;
+      min-height: 100vh;
+    }
+
+    .container { width: 100%; max-width: var(--maxw); }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 12px 40px rgba(2,6,23,0.8);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    header {
+      display: flex; gap: 24px; align-items: center;
+      padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .header-content { flex: 1; }
+
+    h1 {
+      font-size: 28px;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, var(--text), var(--accent-light));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: var(--accent-light);
+    }
+
+    .subtitle { color: var(--muted); font-size: 16px; margin-top: 6px; }
+    .contact { display: flex; flex-direction: column; gap: 8px; margin-left: auto; }
+    .contact-item { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    .contact a { color: var(--text); text-decoration: none; transition: color 0.2s; }
+    .contact a:hover { color: var(--accent-light); }
+
+    .grid { display: grid; grid-template-columns: 1fr 320px; gap: 24px; margin-top: 24px; }
+
+    .section {
+      background: rgba(255,255,255,0.02);
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Improved list design */
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 8px;
+    }
+
+    ul li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    ul li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent-light);
+      font-weight: bold;
+    }
+
+    a { color: var(--accent-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .actions { display: flex; gap: 10px; margin-top: 10px; }
+    .btn {
+      border: 0; padding: 10px 16px; border-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), #2563eb);
+      color: white; font-weight: 600; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .core-skills ul {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .core-skills li strong {
+      color: var(--accent-light);
+    }
+
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+      header { flex-direction: column; text-align: center; }
+      .contact { margin-left: 0; margin-top: 12px; align-items: center; }
+      .avatar { width: 140px; height: 140px; }
+    }
+
+    /* Print styles - fixed to remove IP and make PDF look right */
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .container {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .card, .section, header, footer {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        border-color: #ccc !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 15px !important;
+      }
+
+      h1, h2, h3, .subtitle, .muted, li, p, .contact a, .contact-item {
+        color: #000 !important;
+        -webkit-text-fill-color: #000 !important;
+        background: none !important;
+      }
+
+      h1 {
+        background: none !important;
+        color: #000 !important;
+        -webkit-text-fill-color: #000 !important;
+      }
+
+      .section:has(#printBtn),
+      .btn,
+      .theme-switcher,
+      .actions {
+        display: none !important;
+      }
+
+      .avatar img {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+      }
+
+      .page-break-before {
+        page-break-before: always !important;
+        break-before: always !important;
+      }
+
+      /* Remove browser-generated headers/footers */
+      @page {
+        margin: 0.5in;
+        size: letter;
+      }
+
+      /* Hide URL and page info that browsers add */
+      body::after {
+        display: none !important;
+      }
+    }
+
+    /* PDF export specific styles */
+    .pdf-export {
+      background: white !important;
+      color: black !important;
+    }
+    
+    .pdf-export .card, 
+    .pdf-export .section, 
+    .pdf-export header, 
+    .pdf-export footer {
+      background: white !important;
+      color: black !important;
+      box-shadow: none !important;
+      border-color: #ccc !important;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" id="cv-card">
+      <header>
+        <div class="avatar" title="Daniel De Sousa">
+          <img src="CV Photo.jpg" alt="Daniel De Sousa" />
+        </div>
+
+        <div class="header-content">
+          <h1>Daniel De Sousa</h1>
+          <div class="subtitle">Full Stack Developer & AI Engineer</div>
+          <div class="muted" style="margin-top:8px">Witbank, South Africa</div>
+        </div>
+
+        <div class="contact">
+          <div class="contact-item"><span>📧</span><a href="mailto:ddesousa57@gmail.com">ddesousa57@gmail.com</a></div>
+          <div class="contact-item"><span>📱</span><a href="tel:+27828018188">+27 82 801 8188</a></div>
+          <div class="contact-item"><span>🔗</span><a href="https://github.com/DanielDS-Dev" target="_blank">GitHub/DanielDS-Dev</a></div>
+          <div class="contact-item" style="margin-top:12px; font-weight:500; color: var(--accent-light);">References</div>
+          <div class="contact-item"><span>👤</span> Mqondisi Magagula</div>
+          <div class="contact-item"><span>📞</span> +27 60 991 8574</div>
+        </div>
+      </header>
+
+      <div class="grid">
+        <main>
+          <section class="section">
+            <h2>Technical Summary</h2>
+            <ul>
+              <li><strong>AI/ML:</strong> TensorFlow, PyTorch, Scikit-learn, LSTM, NLP, Computer Vision</li>
+              <li><strong>Full Stack:</strong> Python, Flask, HTML/CSS/JS, REST APIs</li>
+              <li><strong>Data Science:</strong> Pandas, NumPy, Time Series Analysis, Data Visualization</li>
+              <li><strong>DevOps:</strong> Docker, AWS, CI/CD, Monitoring</li>
+            </ul>
+          </section>
+
+          <section class="section" style="margin-top:12px">
+            <h2>Workplace & Soft Skills</h2>
+            <ul>
+              <li>Team Collaboration & Communication</li>
+              <li>Problem Solving & Critical Thinking</li>
+              <li>Adaptability & Quick Learning</li>
+              <li>Accountability & Initiative</li>
+              <li>Supportive & Understanding</li>
+            </ul>
+          </section>
+
+          <section class="section" style="margin-top:12px">
+            <h2>Selected Projects</h2>
+            <ul>
+              <li><strong><a href="https://github.com/DanielDS-Dev/self-learning-chatbot" target="_blank">ML Self-Learning Chatbot</a></strong> — NLP chatbot with continuous learning and teach-mode workflows.</li>
+              <li><strong><a href="https://github.com/DanielDS-Dev/f1-pole-predictor" target="_blank">F1 Pole Time Predictor</a></strong> — LSTM model for lap/time forecasting with 94% accuracy.</li>
+              <li><strong><a href="https://github.com/DanielDS-Dev/system-monitoring-dashboard" target="_blank">System Monitoring Dashboard</a></strong> — Real-time metrics with Flask UI and alerting system.</li>
+              <li><strong><a href="https://github.com/DanielDS-Dev/automated-backup-system" target="_blank">Automated Backup System</a></strong> — Scheduled backups with integrity checks and reporting.</li>
+            </ul>
+          </section>
+
+          <section class="section" style="margin-top:12px">
+            <h2>Key Achievements</h2>
+            <ul>
+              <li>Built 10+ production-ready applications across AI, web development, and DevOps domains</li>
+              <li>Implemented ML models achieving >90% predictive accuracy</li>
+              <li>Deployed automated systems for monitoring, backups, and data pipelines</li>
+              <li>Reduced system downtime by 40% via proactive monitoring solutions</li>
+            </ul>
+          </section>
+        </main>
+
+        <aside>
+          <section class="section">
+            <h2>About Me</h2>
+            <p>
+              Curious and determined Full Stack Developer & AI Engineer who thrives in collaborative environments while enjoying independent exploration. I prioritize quality, problem-solving, and learning new technologies deeply, often leveraging AI insights to understand concepts.
+              <br><br>
+              I value teamwork, communication, and helping others contribute confidently. I also use hobbies and things I enjoy to influence how I understand coding, and outside coding, I enjoy gaming, strategic sports like F1, Soccer, and Rugby, historical stories, music, and projects that bring ideas to life visually and functionally, like developing web pages that are aesthetically pleasing in terms of UI with great backend functions.
+            </p>
+          </section>
+
+          <section class="section core-skills page-break-before" style="margin-top:12px">
+            <h2>Core Skills</h2>
+            <ul>
+              <li><strong>Python:</strong> Advanced</li>
+              <li><strong>Machine Learning:</strong> Intermediate</li>
+              <li><strong>Flask:</strong> Beginner</li>
+              <li><strong>Azure:</strong> Intermediate</li>
+              <li><strong>JavaScript:</strong> Advanced</li>
+              <li><strong>C:</strong> Intermediate</li>
+            </ul>
+          </section>
+
+          <section class="section" style="margin-top:12px">
+            <h2>Education & Certifications</h2>
+            <ul>
+              <li><strong>Computer Programming and Web Development</strong> — Newbridge Graduate Institute, 2024</li>
+              <li><strong>Web AI and Software Development</strong> — Newbridge Graduate Institute, 2025</li>
+            </ul>
+          </section>
+
+          <section class="section" style="margin-top:12px">
+            <h2>Download / Print</h2>
+            <div class="actions no-print">
+              <button class="btn" id="printBtn">Print / Save as PDF</button>
+              <button class="btn" id="downloadBtn">Download PDF</button>
+            </div>
+            <div style="margin-top:10px;color:var(--muted);font-size:13px">
+              Tip: Use the Print button to create a PDF (choose "Save as PDF" in the print dialog).
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <footer>
+        <div>Built with ♥ — Daniel De Sousa | Full Stack Developer & AI Engineer</div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const element = document.getElementById('cv-card');
+      
+      // Create a clone of the element to apply PDF styles
+      const clone = element.cloneNode(true);
+      clone.classList.add('pdf-export');
+      
+      // Hide buttons in the clone
+      const buttons = clone.querySelectorAll('.actions');
+      buttons.forEach(btn => btn.style.display = 'none');
+      
+      const opt = {
+        margin: [0.5, 0.5, 0.5, 0.5],
+        filename: 'Daniel_De_Sousa_CV.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { 
+          scale: 2,
+          useCORS: true,
+          logging: false
+        },
+        jsPDF: { 
+          unit: 'in', 
+          format: 'letter', 
+          orientation: 'portrait',
+          compress: true
+        },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+      };
+
+      // Use the clone for PDF generation
+      html2pdf().set(opt).from(clone).save();
+    });
+  </script>
+</body>
+</html>
